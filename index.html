@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>TRX 兑换</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ef3e3e'/%3E%3Cpath d='M50 10 L50 10 L70 45 L50 45 L50 10 Z' fill='%23ffffff' opacity='0.9'/%3E%3Cpath d='M50 10 L50 10 L30 45 L50 45 L50 10 Z' fill='%23ffffff' opacity='0.6'/%3E%3Cpath d='M50 45 L50 45 L72 55 L50 55 L50 45 Z' fill='%23ffffff' opacity='0.9'/%3E%3Cpath d='M50 45 L50 45 L28 55 L50 55 L50 45 Z' fill='%23ffffff' opacity='0.6'/%3E%3Cpath d='M50 55 L50 55 L68 78 L50 63 L50 55 Z' fill='%23ffffff' opacity='0.9'/%3E%3Cpath d='M50 55 L50 55 L32 78 L50 63 L50 55 Z' fill='%23ffffff' opacity='0.6'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ef3e3e'/%3E%3Cpath d='M50 10 L50 10 L70 45 L50 45 L50 10 Z' fill='%23ffffff' opacity='0.9'/%3E%3Cpath d='M50 10 L50 10 L30 45 L50 45 L50 10 Z' fill='%23ffffff' opacity='0.6'/%3E%3Cpath d='M50 45 L50 45 L72 55 L50 55 L50 45 Z' fill='%23ffffff' opacity='0.9'/%3E%3Cpath d='M50 45 L50 45 L28 55 L50 55 L50 45 Z' fill='%23ffffff' opacity='0.6'/%3E%3Cpath d='M50 55 L50 55 L68 78 L50 63 L50 55 Z' fill='%23ffffff' opacity='0.9'/%3E%3Cpath d='M50 55 L50 55 L32 78 L50 63 L50 55 Z' fill='%23ffffff' opacity='0.6'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="swap-card">
+
+    <div class="nav-bar">
+        <span class="title" id="pageTitle">TRX 兑换</span>
+
+        <div class="lang-selector" id="langSelector">
+            <div class="selected" id="langToggle">
+                <i class="fas fa-globe"></i> <span id="currentLangLabel">中文</span> <span class="arrow" id="langArrow"><i class="fas fa-chevron-down"></i></span>
+            </div>
+            <div class="lang-dropdown" id="langDropdown">
+                <div class="item" data-lang="zh-CN">
+                    <span class="check-icon" id="check-zh-CN"><i class="fas fa-check"></i></span>
+                    <span class="lang-name">简体中文</span>
+                </div>
+                <div class="item" data-lang="en">
+                    <span class="check-icon" id="check-en"><i class="fas fa-check"></i></span>
+                    <span class="lang-name">English</span>
+                </div>
+                <div class="item" data-lang="ja">
+                    <span class="check-icon" id="check-ja"><i class="fas fa-check"></i></span>
+                    <span class="lang-name">日本語</span>
+                </div>
+                <div class="item" data-lang="ko">
+                    <span class="check-icon" id="check-ko"><i class="fas fa-check"></i></span>
+                    <span class="lang-name">한국어</span>
+                </div>
+                <div class="item" data-lang="es">
+                    <span class="check-icon" id="check-es"><i class="fas fa-check"></i></span>
+                    <span class="lang-name">Español</span>
+                </div>
+                <div class="item" data-lang="fr">
+                    <span class="check-icon" id="check-fr"><i class="fas fa-check"></i></span>
+                    <span class="lang-name">Français</span>
+                </div>
+                <div class="item" data-lang="de">
+                    <span class="check-icon" id="check-de"><i class="fas fa-check"></i></span>
+                    <span class="lang-name">Deutsch</span>
+                </div>
+                <div class="item" data-lang="ru">
+                    <span class="check-icon" id="check-ru"><i class="fas fa-check"></i></span>
+                    <span class="lang-name">Русский</span>
+                </div>
+                <div class="item" data-lang="ar">
+                    <span class="check-icon" id="check-ar"><i class="fas fa-check"></i></span>
+                    <span class="lang-name">العربية</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="swap-box">
+        <div class="token-row" id="fromTokenRow">
+            <div class="token-select">
+                <span class="icon usdt" id="fromIcon"><i class="fas fa-dollar-sign"></i></span>
+                <span class="symbol" id="fromSymbol">USDT</span>
+                <span class="arrow-down"><i class="fas fa-chevron-down"></i></span>
+            </div>
+        </div>
+
+        <div class="amount-input">
+            <div class="input-wrapper">
+                <input type="number" inputmode="decimal" step="any" min="0" placeholder="" id="fromAmount">
+                <span class="error-hint" id="fromError"></span>
+            </div>
+        </div>
+
+        <div class="swap-divider">
+            <span class="line"></span>
+            <span class="icon-circle" id="swapToggle"><i class="fas fa-arrows-rotate"></i></span>
+            <span class="line"></span>
+        </div>
+
+        <div class="token-row receive-row" id="toTokenRow">
+            <div class="token-select">
+                <span class="icon trx" id="toIcon"><i class="fas fa-coins"></i></span>
+                <span class="symbol" id="toSymbol">TRX</span>
+                <span class="arrow-down"><i class="fas fa-chevron-down"></i></span>
+            </div>
+        </div>
+
+        <div class="amount-input">
+            <div class="input-wrapper">
+                <input type="number" inputmode="decimal" step="any" min="0" placeholder="" id="toAmount">
+                <span class="error-hint" id="toError"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="address-section">
+        <div class="hint" id="addressHint">
+            <i class="fas fa-arrow-right"></i> 向此地址转账，6秒自动完成兑换
+        </div>
+        <div class="address-box">
+            <div class="address-row">
+                <div class="address-info">
+                    <div class="addr-wrapper">
+                        <span class="addr" id="walletAddress">TNLEi44dkCUhDpLbgXNDgL6QjDpoo4pAEQ</span>
+                        <button class="copy-btn" id="copyBtn"><i class="fas fa-copy"></i> 复制</button>
+                    </div>
+                </div>
+                <div class="qr-wrapper">
+                    <div class="qr-thumb" id="qrThumb" title="点击放大二维码">
+                        <img id="qrThumbImg" src="" alt="QR Code">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="qr-modal" id="qrModal">
+        <div class="modal-content">
+            <button class="close-btn" id="qrModalClose">&times;</button>
+            <div class="modal-hint" id="modalHint">扫描二维码转账</div>
+            <div class="qr-big">
+                <img id="qrBigImg" src="" alt="QR Code">
+            </div>
+            <div class="modal-address">TNLEi44dkCUhDpLbgXNDgL6QjDpoo4pAEQ</div>
+        </div>
+    </div>
+
+    <!-- ===== 复制成功弹窗 ===== -->
+    <div class="copy-toast" id="copyToast">
+        <span class="toast-icon"><i class="fas fa-check-circle"></i></span>
+        <div class="toast-text" id="copyToastText">✅ 复制成功！</div>
+    </div>
+
+    <div class="history-section">
+        <div class="history-list">
+            <div class="history-item">
+                <div class="left">
+                    <span class="badge info"><i class="fas fa-info-circle"></i></span>
+                    <div class="info">
+                        <div class="pair" id="rule1Title">仅支持去中心化钱包转账</div>
+                        <div class="time" id="rule1Desc">请勿使用交易所提现</div>
+                    </div>
+                </div>
+                <div class="right">
+                    <div class="amount" id="rule1Tag">钱包转账</div>
+                    <div class="status info" id="rule1Status">提示</div>
+                </div>
+            </div>
+
+            <div class="history-item">
+                <div class="left">
+                    <span class="badge warning"><i class="fas fa-exclamation-triangle"></i></span>
+                    <div class="info">
+                        <div class="pair" id="rule2Title">最低付款 1 USDT</div>
+                        <div class="time" id="rule2Desc">最低付款 50 TRX</div>
+                    </div>
+                </div>
+                <div class="right">
+                    <div class="amount" id="rule2Tag">最低兑换</div>
+                    <div class="status warning" id="rule2Status">注意</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://t.me/usdtchkkf" target="_blank" class="telegram-link" rel="noopener noreferrer">
+        <span class="tg-icon"><i class="fab fa-telegram-plane"></i></span>
+        <span class="tg-text" id="telegramText">联系客服 <span>@usdtchkkf</span></span>
+    </a>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
